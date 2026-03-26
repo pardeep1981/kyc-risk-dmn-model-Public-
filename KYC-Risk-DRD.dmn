@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="Definitions_1i9xlur" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.45.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <decision id="Decision_1lrgx4j" name="Determine EDD Requirement">
+    <informationRequirement id="InformationRequirement_0x7bfze">
+      <requiredDecision href="#Decision_1isunrp" />
+    </informationRequirement>
+    <decisionTable id="DecisionTable_0k4t1cn">
+      <input id="Input_1">
+        <inputExpression id="InputExpression_1" typeRef="string">
+          <text></text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" typeRef="string" />
+      <output id="OutputClause_1yacc4r" typeRef="string" />
+      <rule id="DecisionRule_181t9qo">
+        <inputEntry id="UnaryTests_0wak4lk">
+          <text>Name=RiskFlag, type=string </text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_07qnjay">
+          <text>Name=EDD Required, Type=Boolean</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_02e7ss6">
+          <text>Required Actions, Type=string</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0d1peeu">
+        <inputEntry id="UnaryTests_0alr1mq">
+          <text>Name=RiskScore, Type=number</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1r2fgk7">
+          <text>RiskFlag = "High" and RiskScore &gt; 7</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1vcqoi7">
+          <text>["Senior Approval", "Source of Wealth Check"]</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1ccdias">
+        <inputEntry id="UnaryTests_0i5cgk7">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0ob2jje">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1h5chno">
+          <text></text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0i0di3m">
+        <inputEntry id="UnaryTests_03s7ui1">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_19tc9o5">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ikhi7j">
+          <text></text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0yk7d8z">
+        <inputEntry id="UnaryTests_0ks9pij">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_08cjjsi">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_00mertk">
+          <text></text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0r36m98">
+        <inputEntry id="UnaryTests_0scl9h5">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1hothgc">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1ahqfd9">
+          <text></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <inputData id="InputData_0d77nmu" name="Customer PEP" />
+  <inputData id="InputData_16t8unk" name="Jurisdiction Risk" />
+  <inputData id="InputData_0p2mvk7" name="Monthly Volume" />
+  <decision id="Decision_1isunrp" name="Determine High Risk Jurisdiction">
+    <informationRequirement id="InformationRequirement_0ka9san">
+      <requiredInput href="#InputData_16t8unk" />
+    </informationRequirement>
+  </decision>
+  <decision id="Decision_11ifcn2" name="Calculate Risk Flag">
+    <informationRequirement id="InformationRequirement_1figwlr">
+      <requiredInput href="#InputData_0d77nmu" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_0f339vo">
+      <requiredInput href="#InputData_0p2mvk7" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_1pvnvlp">
+      <requiredInput href="#InputData_16t8unk" />
+    </informationRequirement>
+    <decisionTable id="DecisionTable_06p6gv2">
+      <input id="InputClause_10kcv3p" biodi:width="330">
+        <inputExpression id="LiteralExpression_1sye2ak" typeRef="string" />
+      </input>
+      <output id="OutputClause_0qmf5ao" typeRef="string" biodi:width="590" />
+      <rule id="DecisionRule_1wjt12e">
+        <description></description>
+        <inputEntry id="UnaryTests_0xqjz4w">
+          <text>Name=PEP, Type=boolean</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0e1r3yw">
+          <text>Name=RiskFlag, Type=string</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0x58xkj">
+        <inputEntry id="UnaryTests_1bsnhl8">
+          <text>Name=JurisdictionRisk Type=String</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_197qnnp">
+          <text>if PEP or `JurisdictionRisk` = "High" or `MonthlyVolume` &gt; 100000
+then "High"
+else "Medium"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_03tgkyb">
+        <inputEntry id="UnaryTests_1kk7apx">
+          <text>Name=MonthlyVolume, Type=number</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0ag706m">
+          <text></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape id="Decision_1lrgx4j_di" dmnElementRef="Decision_1lrgx4j">
+        <dc:Bounds height="80" width="180" x="520" y="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_0ige1mx" dmnElementRef="InputData_0d77nmu">
+        <dc:Bounds height="45" width="125" x="157" y="257" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_1y30gtj" dmnElementRef="InputData_16t8unk">
+        <dc:Bounds height="45" width="125" x="387" y="437" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_1whruwt" dmnElementRef="InputData_0p2mvk7">
+        <dc:Bounds height="45" width="125" x="217" y="447" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_1vs5cor" dmnElementRef="Decision_1isunrp">
+        <dc:Bounds height="80" width="180" x="570" y="470" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="DMNEdge_1bdv87k" dmnElementRef="InformationRequirement_0x7bfze">
+        <di:waypoint x="660" y="470" />
+        <di:waypoint x="610" y="180" />
+        <di:waypoint x="610" y="160" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="DMNEdge_1rrap9o" dmnElementRef="InformationRequirement_0ka9san">
+        <di:waypoint x="512" y="460" />
+        <di:waypoint x="550" y="510" />
+        <di:waypoint x="570" y="510" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNShape id="DMNShape_0nd3k9u" dmnElementRef="Decision_11ifcn2">
+        <dc:Bounds height="80" width="180" x="380" y="240" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="DMNEdge_1d68s78" dmnElementRef="InformationRequirement_1figwlr">
+        <di:waypoint x="282" y="280" />
+        <di:waypoint x="360" y="280" />
+        <di:waypoint x="380" y="280" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="DMNEdge_0b7eezw" dmnElementRef="InformationRequirement_0f339vo">
+        <di:waypoint x="280" y="447" />
+        <di:waypoint x="440" y="340" />
+        <di:waypoint x="440" y="320" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="DMNEdge_1jn81bw" dmnElementRef="InformationRequirement_1pvnvlp">
+        <di:waypoint x="450" y="437" />
+        <di:waypoint x="500" y="340" />
+        <di:waypoint x="500" y="320" />
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
